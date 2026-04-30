@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="الموقع الرسمي لسيرفر Empire Rp  CFW S1 للحياة الواقعية في فايف ام">
+    <title>Empire Rp CFW S1 | فايف ام</title>
+
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+
+    <!-- BoxIcons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+    <!-- Open Graph / Social Media Preview -->
+    <meta property="og:title" content="Empire Rp CFW S1 | فايف ام">
+    <meta property="og:description"
+        content="🚀 لأن التميز ما بيجي صدفة إحنا بنقدملك تجربة مختلفة مبنية على الجودة والثقة ونهتم بأدق التفاصيل لنقدّم لك قيمة حقيقية تخليك ترجع إلنا بكل راحة لأن هدفنا رضاك أولًا وأخيرًا ومعنا رح تلاقي أفضل الحلول بأسعار مناسبة وخدمة احترافية بدون تعقيد لا تضيع وقتك بين الخيارات اختار المكان الصح وابدأ تجربتك معنا اليوم 🔥">
+    <meta property="og:image" content="https://staticfile-EmpireRpweb.wasmer.app/bg.webp">
+    <meta property="og:type" content="website">
+
+    <!-- Twitter Preview -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Empire Rp CFW S1 | فايف ام">
+    <meta name="twitter:description" content="انضم الآن إلى أفضل سيرفر حياة واقعية في الوطن العربي.">
+    <meta name="twitter:image" content="https://staticfile-EmpireRpweb.wasmer.app/bg.webp">
+
+    <style>
+        /* المتغيرات الأساسية للتصميم (Theme) */
+        :root {
+            --bg-color: #050505;
+            --surface-color: #121212;
+            --surface-color-hover: #1c1c1c;
+            --primary-gradient: linear-gradient(135deg, #d4d4d4, #525252);
+            --primary-color: #a3a3a3;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --glass-bg: rgba(10, 10, 10, 0.7);
+            --transition: all 0.3s ease;
+        }
+
+        /* إعادة ضبط الإعدادات الافتراضية */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* نصوص متدرجة الألوان */
+        .gradient-text {
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        /* أزرار */
+        .btn-primary, .btn-discord, .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 700;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--primary-gradient);
+            color: #000; /* تغيير لون النص للأسود ليتناسب مع الخلفية الفضية */
+            box-shadow: 0 4px 15px rgba(163, 163, 163, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(163, 163, 163, 0.5);
+        }
+
+        .btn-discord {
+            background-color: #5865F2;
+            color: white;
+            box-shadow: 0 4px 15px rgba(88, 101, 242, 0.3);
+        }
+
+        .btn-discord:hover {
+            background-color: #4752C4;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-main);
+            border: 2px solid var(--border-color);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary-color);
+            background: rgba(163, 163, 163, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* شريط التنقل (Navbar) */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled {
+            padding: 15px 5%;
+            background: rgba(5, 5, 5, 0.9);
+        }
+
+        .logo h2 {
+            font-weight: 900;
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--text-main);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-gradient);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after, .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--text-main);
+        }
+
+        /* القسم الرئيسي (Hero) */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 120px 5% 60px;
+            position: relative;
+            background: radial-gradient(circle at top right, rgba(212, 212, 212, 0.1) 0%, transparent 40%),
+                        radial-gradient(circle at bottom left, rgba(82, 82, 82, 0.1) 0%, transparent 40%);
+        }
+
+        .hero-content {
+            max-width: 600px;
+            z-index: 2;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 14px;
+            background: rgba(163, 163, 163, 0.1);
+            border: 1px solid rgba(163, 163, 163, 0.3);
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        /* بطاقة 3D في القسم الرئيسي */
+        .hero-image-wrapper {
+            perspective: 1000px;
+            z-index: 2;
+        }
+
+        .card-3d {
+            width: 350px;
+            height: 450px;
+            background: var(--primary-gradient);
+            border-radius: 20px;
+            padding: 3px;
+            transform: rotateY(-15deg) rotateX(5deg);
+            transition: var(--transition);
+            box-shadow: -20px 20px 50px rgba(0,0,0,0.7);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotateY(-15deg) rotateX(5deg); }
+            50% { transform: translateY(-20px) rotateY(-10deg) rotateX(10deg); }
+            100% { transform: translateY(0px) rotateY(-15deg) rotateX(5deg); }
+        }
+
+        .card-glass {
+            background: var(--bg-color);
+            width: 100%;
+            height: 100%;
+            border-radius: 17px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-glass::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.05), transparent);
+            transform: skewX(-20deg);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            100% { left: 200%; }
+        }
+
+        .city-icon {
+            font-size: 5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 10px rgba(163, 163, 163, 0.5));
+        }
+
+        .card-glass h3 {
+            font-size: 2rem;
+            margin-bottom: 5px;
+        }
+
+        .card-glass p {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+
+        .stats {
+            display: flex;
+            gap: 20px;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .stat {
+            background: var(--surface-color);
+            padding: 10px 15px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .stat span {
+            color: var(--primary-color);
+        }
+
+        /* العناوين المشتركة للأقسام */
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+
+        .section-title h2 span {
+            color: var(--primary-color);
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        /* المميزات (Features) */
+        .features {
+            padding: 100px 5%;
+            background: var(--bg-color);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: var(--surface-color);
+            padding: 40px 30px;
+            border-radius: 15px;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-color);
+            box-shadow: 0 10px 30px rgba(163, 163, 163, 0.1);
+        }
+
+        .icon-box {
+            width: 70px;
+            height: 70px;
+            background: rgba(163, 163, 163, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin: 0 auto 20px;
+            transition: var(--transition);
+        }
+
+        .feature-card:hover .icon-box {
+            background: var(--primary-gradient);
+            color: #000;
+        }
+
+        .feature-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* القوانين (Rules Section) */
+        .rules-section {
+            padding: 100px 5%;
+            background: linear-gradient(to bottom, var(--bg-color), #0a0a0a);
+        }
+
+        .rules-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--surface-color);
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+        }
+
+        .rules-tabs {
+            display: flex;
+            overflow-x: auto;
+            background: rgba(0,0,0,0.3);
+            border-bottom: 1px solid var(--border-color);
+            scrollbar-width: none; /* Firefox */
+        }
+        
+        .rules-tabs::-webkit-scrollbar {
+            display: none; /* Chrome, Safari */
+        }
+
+        .tab-btn {
+            padding: 20px 25px;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab-btn:hover {
+            color: var(--text-main);
+            background: rgba(255,255,255,0.03);
+        }
+
+        .tab-btn.active {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+            background: rgba(163, 163, 163, 0.05);
+        }
+
+        .tab-content {
+            display: none;
+            padding: 40px;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .tab-title {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .rules-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .rules-list li {
+            background: rgba(255,255,255,0.02);
+            padding: 15px 20px;
+            border-radius: 10px;
+            border-right: 3px solid var(--primary-color);
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+        
+        .rules-list strong {
+            color: var(--text-main);
+        }
+
+        .grid-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        }
+        
+        .grid-list .full-width {
+            grid-column: 1 / -1;
+            border-right: none;
+            background: transparent;
+            color: var(--primary-color);
+            font-size: 0.9rem;
+            padding: 10px 0;
+        }
+
+        /* جدول السرقات */
+        .robbery-table {
+            margin-top: 30px;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .robbery-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-muted);
+        }
+
+        .robbery-row:last-child {
+            border-bottom: none;
+        }
+
+        .robbery-row:nth-child(even) {
+            background: rgba(255,255,255,0.02);
+        }
+
+        .robbery-row.header {
+            background: rgba(163, 163, 163, 0.1);
+            font-weight: 800;
+            color: var(--text-main);
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        /* Call to Action */
+        .cta {
+            padding: 100px 5%;
+            text-align: center;
+            background: var(--bg-color);
+        }
+
+        .cta-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--primary-gradient);
+            padding: 60px 40px;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(163, 163, 163, 0.2);
+        }
+
+        .cta-container::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/cubes.png');
+            opacity: 0.1;
+        }
+
+        .cta h2 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+            color: #000;
+        }
+
+        .cta p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            position: relative;
+            z-index: 2;
+            color: #1a1a1a;
+            font-weight: 600;
+        }
+
+        .btn-discord.large {
+            font-size: 1.2rem;
+            padding: 15px 35px;
+            background: #050505;
+            color: white;
+            position: relative;
+            z-index: 2;
+        }
+
+        .btn-discord.large:hover {
+            background: #121212;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+
+        /* الفوتر (Footer) */
+        footer {
+            background: var(--surface-color);
+            padding: 40px 5%;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-content p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .socials {
+            display: flex;
+            gap: 15px;
+        }
+
+        .socials a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            transition: var(--transition);
+        }
+
+        .socials a:hover {
+            background: var(--primary-color);
+            color: #000;
+            transform: translateY(-3px);
+        }
+
+        /* التصميم المتجاوب (Responsive) */
+        @media (max-width: 992px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 150px;
+                gap: 50px;
+            }
+            .hero h1 { font-size: 2.8rem; }
+            .hero-buttons { justify-content: center; }
+            .card-3d { transform: none; animation: none; }
+            .hero-image-wrapper { perspective: none; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links, .nav-btn { display: none; }
+            .hamburger { display: block; }
+            
+            .navbar.mobile-active { background: var(--bg-color); }
+            .nav-links.active {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--surface-color);
+                padding: 20px;
+                border-bottom: 1px solid var(--border-color);
+                gap: 20px;
+            }
+            .nav-btn.active {
+                display: block;
+                position: absolute;
+                top: calc(100% + 230px);
+                left: 0;
+                width: 100%;
+                padding: 0 20px 20px;
+                background: var(--surface-color);
+                border-bottom: 1px solid var(--border-color);
+            }
+            .nav-btn.active a { width: 100%; }
+
+            .hero h1 { font-size: 2.2rem; }
+            .card-3d { width: 100%; max-width: 350px; height: 400px; }
+            
+            .tab-content { padding: 20px; }
+            .robbery-row {
+                grid-template-columns: 1fr;
+                gap: 10px;
+                text-align: center;
+            }
+            .robbery-row.header { display: none; }
+            .robbery-row { border: 1px solid var(--border-color); margin-bottom: 10px; border-radius: 8px;}
+            .robbery-row span::before { content: attr(data-label) ": "; font-weight: bold; color: var(--text-main); }
+            
+            .cta h2 { font-size: 2rem; }
+            .footer-content { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="logo">
+            <h2>Empire <span>Rp</span></h2>
+        </div>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="#home" class="active">الرئيسية</a></li>
+            <li><a href="#features">المميزات</a></li>
+            <li><a href="#rules">القوانين</a></li>
+            <li><a href="https://firsttown.rmz.gg/" target="_blank">المتجر</a></li>
+            <li><a href="#community">المجتمع</a></li>
+        </ul>
+        <div class="nav-btn" id="nav-btn">
+            <a href="https://cfx.re/join/SOON" class="btn-primary">
+                <i class='bx bx-play'></i> العب الآن
+            </a>
+        </div>
+        <div class="hamburger" id="hamburger">
+            <i class='bx bx-menu'></i>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <span class="badge">🔥 الموسم الأول - S1</span>
+            <h1>مرحباً بك في عالم <br> <span class="gradient-text">Empire Rp CFW</span></h1>
+            <p>أفضل سيرفر حياة واقعية (Roleplay) في الوطن العربي. نحن نقدم لك تجربة فريدة، سيارات حصرية، وظائف تفاعلية،
+                ومجتمع رائع وجاهز للترحيب بك.</p>
+            <div class="hero-buttons">
+                <a href="https://discord.gg/SOON 7MP" target="_blank" class="btn-discord">
+                    <i class='bx bxl-discord-alt'></i> انضم للديسكورد
+                </a>
+                <a href="#features" class="btn-outline">
+                    استكشف السيرفر
+                </a>
+            </div>
+        </div>
+        <div class="hero-image-wrapper">
+            <div class="card-3d">
+                <div class="card-glass">
+                    <i class='bx bxs-city city-icon'></i>
+                    <h3>Empire Rp</h3>
+                    <p>Roleplay Experience</p>
+                    <div class="stats">
+                        <div class="stat"><i class='bx bxs-user'></i> <span>150+</span> بالمدينة</div>
+                        <div class="stat"><i class='bx bxs-server'></i> <span>ون سينك</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="section-title">
+            <h2>ما الذي <span>يميزنا</span>؟</h2>
+            <p>تم بناء سيرفر Empire Rp CFW ليوفر لك أقوى تجربة رول بلاي</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="icon-box"><i class='bx bxs-car-garage'></i></div>
+                <h3>سيارات حصرية ومعدلة</h3>
+                <p>تشكيلة واسعة من السيارات الحصرية بوزنيات واقعية وتعديلات لا حصر لها لتناسب ذوقك.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-box"><i class='bx bx-briefcase-alt-2'></i></div>
+                <h3>اقتصاد واقعي ووظائف</h3>
+                <p>نظام اقتصادي مدروس جيداً مع وظائف حكومية وخاصة وأعمال حرة لزيادة التفاعل والمتعة.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-box"><i class='bx bx-shield-quarter'></i></div>
+                <h3>حماية وسيرفر مستقر</h3>
+                <p>استضافة قوية ومضادة للهجمات لضمان عدم وجود تقطيع (Lag) وحماية من الغشاشين.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rules Section -->
+    <section id="rules" class="rules-section">
+        <div class="section-title">
+            <h2>قوانين <span>السيرفر</span></h2>
+            <p>يرجى قراءة جميع القوانين والالتزام بها لضمان بيئة لعب ممتعة</p>
+        </div>
+
+        <div class="rules-container">
+
+            <!-- Tab Buttons -->
+            <div class="rules-tabs">
+                <button class="tab-btn active" data-tab="tab-1"><i class='bx bx-book-content'></i> العامة</button>
+                <button class="tab-btn" data-tab="tab-2"><i class='bx bx-text'></i> المصطلحات</button>
+                <button class="tab-btn" data-tab="tab-3"><i class='bx bx-restaurant'></i> المطاعم</button>
+                <button class="tab-btn" data-tab="tab-4"><i class='bx bx-shield-quarter'></i> المناطق الآمنة</button>
+                <button class="tab-btn" data-tab="tab-5"><i class='bx bx-money'></i> السرقات</button>
+                <button class="tab-btn" data-tab="tab-6"><i class='bx bx-plus-circle'></i> إضافية</button>
+            </div>
+
+            <!-- Tab Content 1 (General) -->
+            <div class="tab-content active" id="tab-1">
+                <h3 class="tab-title">📜 القوانين العامة وأنظمة السيرفر</h3>
+                <ul class="rules-list">
+                    <li>1. منع استخدام المركبة كسلاح (VDM).</li>
+                    <li>2. منع القتل العشوائي (RDM).</li>
+                    <li>3. منع التواصل غير الشرعي أو استخدام المعلومات الخارجية (Meta Gaming).</li>
+                    <li>4. إلزامية بناء شخصية مستقلة وتقمّصها فعلياً بالأقوال والأفعال.</li>
+                    <li>5. منع إهانة الشخص المسقَط.</li>
+                    <li>6. منع تقليد ملابس الشرطة والإسعاف والوظائف الرسمية.</li>
+                    <li>7. منع الخروج عن الـRoleplay تحت أي ظرف.</li>
+                    <li>8. عند السقوط يُسمح بالكلام عن الألم فقط.</li>
+                    <li>9. منع استغلال الثغرات والهاكات (عقوبة دائمة).</li>
+                    <li>10. منع تحريك الجثة إلا للمساعدة.</li>
+                    <li>11. منع الاتفاقات خارج نطاق الـRP.</li>
+                    <li>12. إلزامية تسجيل اللعبة مع الصوت لمدة 20 دقيقة.</li>
+                    <li>13. منع التدخل في السيناريوهات القائمة.</li>
+                    <li>14. منع ارتداء أو استخدام الخوذة أثناء أحداث إطلاق النار.</li>
+                    <li>15. المسعف لا يقترب من موقع ناري إلا بعد التأكد من الأمان التام.</li>
+                    <li>16. منع ترابط الشخصيات.</li>
+                    <li>17. منع الشخصنة بجميع أنواعها (عقوبة دائمة).</li>
+                    <li>18. منع تعبئة البيانات أثناء وجود المسعفين.</li>
+                    <li>19. منع الخروج من السيرفر أثناء أي سيناريو (QUIT).</li>
+                    <li>20. منع ارتداء عدة الغوص خارج البحر.</li>
+                    <li>21. إلزامية احترام الجميع ومنع الإهانة والاستفزاز والكلام البذيء.</li>
+                    <li>22. منع حرق الجثث أو تفجيرها أو إهانة الميت.</li>
+                    <li>23. منع القفز الانتحاري بالمركبة.</li>
+                    <li>24. بعد الموت أو التحلل يجب نسيان الأطراف المتسببة فقط.</li>
+                    <li>25. بعد إسقاطك في حدث يمنع الرجوع له.</li>
+                    <li>26. التعرف على الأشخاص يكون بالشكل فقط.</li>
+                    <li>27. إلزامية تقدير حياتك والامتثال عند التهديد إذا لا تملك قدرة مقاومة.</li>
+                    <li>28. منع استخدام أي ملفات تضر بيئة اللعب.</li>
+                    <li>29. منع خطف أو التعرض للمسعفين.</li>
+                    <li>30. منع سرقة أغراض الشرطة والمسعفين والوظائف الرسمية.</li>
+                    <li>31. منع إزعاج موظفي المطاعم والورش والشرطة والمسعفين في مواقع العمل.</li>
+                    <li>32. منع الاحتماء أو الاستفزاز أو بيع الممنوعات داخل المناطق الآمنة، ويُستكمَل السيناريو إذا تم
+                        الاحتماء داخل مركز الشرطة.</li>
+                    <li>33. منع حمل لاعب أثناء ركوب مركبة أو أثناء إطلاق النار.</li>
+                    <li>34. إلزامية التعامل الجدي مع كل المواقف (شرطة، محامي، مسعف، تهديد).</li>
+                    <li>35. منع ترصّد الستريمر (STREAM SNIPE) — باند دائم.</li>
+                    <li>36. منع الإعلان أو بيع الممنوعات بشكل صريح داخل تطبيقات السيرفر.</li>
+                    <li>37. عند حدوث إعصار وإعادة التشغيل (إذا كنت موقوفاً تُسلّم نفسك، وإذا كنت رهينة تكمل السيناريو).
+                    </li>
+                    <li>40. إلزامية الالتزام بالذوق العام في اللبس والمظهر.</li>
+                    <li>41. تقدير قيمة المركبة والقيادة الواقعية وتجنب صدم الآخرين.</li>
+                    <li>42. منع دخول بيت أو شقة أثناء سيناريو قائم.</li>
+                    <li>43. منع تغيير ملامح الوجه أو الشعر بعد أي عملية إجرامية.</li>
+                    <li>44. فقدان أربع إطارات يلغي استمرار القيادة.</li>
+                    <li>45. إذا سقطت بسبب متفجر يجب التحلل بعد السيناريو، ويسمح للشرطة بمصادرة الممنوعات أولاً.</li>
+                    <li>46. مداهمة مركز الشرطة تتطلب تنسيقاً مباشراً مع قائد الشرطة وإبلاغ أي عسكري مشارك.</li>
+                    <li>47. منع استعمال "الهوم" خلال القتال.</li>
+                    <li>48. منع تقليد ملابس العصابات.</li>
+                    <li>49. منع الإيموتات المانحة لأفضلية قتالية ومنع تدبيل الراديو في القتال.</li>
+                    <li>50. عند الإسقاط يُمنع تحديث أو إعطاء "كول أوت" بأي وسيلة.</li>
+                    <li>51. منع التخريم والطلق من خلف الجدران في جميع المناطق.</li>
+                    <li>52. يمنع منعا باتا تهريب العتاد العسكري.</li>
+                    <li>53. منع السحب وانت تسوق او بالسيارة.</li>
+                    <li>54. منع ان تكون شخصيتك عسكرية ومجرمة بنفس الوقت او عسكرية وبالاسعاف او مجرمة واسعاف.</li>
+                    <li>55. يُمنع منعًا باتًا قتل أي شخص ثم القيام بإنعاشه بغرض خطفه أو استغلاله.</li>
+                </ul>
+            </div>
+
+            <!-- Tab Content 2 -->
+            <div class="tab-content" id="tab-2">
+                <h3 class="tab-title">⚔️ مصطلحات الرول بلاي الأساسية</h3>
+                <ul class="rules-list">
+                    <li><strong>قيمة الحياة (NVL):</strong> حياتك لها قيمة. إذا انشهر عليك سلاح لازم تتجاوب. ممنوع
+                        التهور أو الاستفزاز وانت تحت تهديد مباشر.</li>
+                    <li><strong>منع الميتا جيمينغ (Meta Gaming):</strong> ممنوع استخدام معلومات من خارج اللعبة داخل
+                        السيناريو.</li>
+                    <li><strong>منع الباور جيمينغ (Power Gaming):</strong> ممنوع فرض أفعال غير منطقية على الآخرين. لازم
+                        تترك فرصة رد وتفاعل للطرفين.</li>
+                    <li><strong>الخوف الواقعي (Fear RP):</strong> أظهر الخوف إذا كنت تحت تهديد (سلاح/عدد أكبر). ممنوع
+                        التحدي بدون سبب منطقي.</li>
+                    <li><strong>قانون الحياة الجديدة (NLR):</strong> بعد الموت تنسى آخر سيناريو صار معك. ممنوع الرجوع
+                        لنفس المكان للانتقام.</li>
+                    <li><strong>السيناريو الإجباري:</strong> إذا بدأ سيناريو معك، ممنوع الهروب من السيرفر أو تجاهله.
+                        لازم تكمل السيناريو للنهاية.</li>
+                    <li><strong>منع كسر السيناريو:</strong> ممنوع الكلام خارج الرول بلاي أثناء الحدث. استخدم /b فقط عند
+                        الضرورة القصوى.</li>
+                    <li><strong>التفاوض والوقت:</strong> أي عملية (خطف/سرقة/رهائن) لازم يكون فيها تفاوض ووقت كافي. ممنوع
+                        الاستعجال وإنهاء السيناريو بسرعة غير منطقية.</li>
+                </ul>
+            </div>
+
+            <!-- Tab Content 3 -->
+            <div class="tab-content" id="tab-3">
+                <h3 class="tab-title">🍔 قوانين المطاعم</h3>
+                <ul class="rules-list">
+                    <li>1. احترام الموظفين وعدم الإساءة.</li>
+                    <li>2. منع ارتداء ملابس موظفي المطاعم.</li>
+                    <li>3. الالتزام بالبيئة المخصصة ويحق للموظف إبلاغ الشرطة عند مخالفتها.</li>
+                    <li>4. البيع داخل المطعم فقط.</li>
+                    <li>5. منع سرقة موظفي المطاعم أو وجباتهم.</li>
+                    <li>6. منع التجارة بالوجبات لغير الموظفين.</li>
+                    <li>7. منع خطف موظفي المطاعم أثناء العمل، يشمل عربات الطعام.</li>
+                    <li>8. منع تغيير الملابس والعودة للمطعم خلال مدة قصيرة لا تصل الى 30 دقيقة.</li>
+                </ul>
+            </div>
+
+            <!-- Tab Content 4 -->
+            <div class="tab-content" id="tab-4">
+                <h3 class="tab-title">🛡️ المناطق الآمنة</h3>
+                <ul class="rules-list grid-list">
+                    <li>المستشفيات ومواقفها</li>
+                    <li>مراكز الشرطة ومواقفها</li>
+                    <li>الشقق العامة</li>
+                    <li>المطاعم والكافيهات</li>
+                    <li>الورش</li>
+                    <li>السجن والمحكمة</li>
+                    <li>مركز الوظائف</li>
+                    <li>المنجم</li>
+                    <li>حجز المركبات</li>
+                    <li>معارض السيارات</li>
+                    <li>مركز الإعلام</li>
+                    <li>أماكن الصيد</li>
+                    <li>تأجير السيارات</li>
+                    <li>إعادة التدوير</li>
+                    <li>الصيدليات</li>
+                    <li>ايكيا</li>
+                    <li>الحديقه العامه</li>
+                    <li class="full-width">* جميع المواقف التابعة للمناطق أعلاه تُعتبر مناطق آمنة.</li>
+                </ul>
+            </div>
+
+            <!-- Tab Content 5 -->
+            <div class="tab-content" id="tab-5">
+                <h3 class="tab-title">💰 قوانين السرقات وأعداد الشرطة</h3>
+                <ul class="rules-list">
+                    <li>📍 <strong>أساسيات:</strong> ممنوع السرقة بدون خطة. ممنوع إطلاق النار مع العسكر بعد السرقة
+                        مباشرة إذا لم تملك رهينة. يمنع السرقة بعدد أقل من المطلوب!</li>
+                    <li>📍 <strong>تفاوض:</strong> في حال عدم احترام الطرف الآخر، يمكنك التحذير وإفشال التفاوض. أي تخريب
+                        عشوائي داخل السرقة يعرضك للباند النهائي.</li>
+                </ul>
+                <div class="robbery-table">
+                    <div class="robbery-row header">
+                        <span data-label="السرقة">السرقة</span>
+                        <span data-label="عصابة">عصابة</span>
+                        <span data-label="شرطة">شرطة</span>
+                    </div>
+                    <div class="robbery-row">
+                        <span data-label="السرقة">البقالة (Store)</span>
+                        <span data-label="عصابة">1 - 3</span>
+                        <span data-label="شرطة">5</span>
+                    </div>
+                    <div class="robbery-row">
+                        <span data-label="السرقة">الصراف (ATM)</span>
+                        <span data-label="عصابة">1 - 4</span>
+                        <span data-label="شرطة">5</span>
+                    </div>
+                    <div class="robbery-row">
+                        <span data-label="السرقة">المنزل (House)</span>
+                        <span data-label="عصابة">2 - 4</span>
+                        <span data-label="شرطة">4 - 6</span>
+                    </div>
+                    <div class="robbery-row">
+                        <span data-label="السرقة">سكن الضباط</span>
+                        <span data-label="عصابة">2 - 6</span>
+                        <span data-label="شرطة">3 - 7</span>
+                    </div>
+                    <div class="robbery-row">
+                        <span data-label="السرقة">غسيل الأموال</span>
+                        <span data-label="عصابة">3 - 6</span>
+                        <span data-label="شرطة">6 - 8</span>
+                    </div>
+                    <div class="robbery-row">
+                        <span data-label="السرقة">الصرافة (Exchange)</span>
+                        <span data-label="عصابة">4 - 7</span>
+                        <span data-label="شرطة">8 - 11</span>
+                    </div>
+                    <div class="robbery-row">
+                        <span data-label="السرقة">بنك (Flecca)</span>
+                        <span data-label="عصابة">5 - 9</span>
+                        <span data-label="شرطة">8 - 11</span>
+                    </div>
+                    <div class="robbery-row">
+                        <span data-label="السرقة">بوب كات (Bobcat Security)</span>
+                        <span data-label="عصابة">5 - 8</span>
+                        <span data-label="شرطة">8 - 10</span>
+                    </div>
+                    <div class="robbery-row">
+                        <span data-label="السرقة">تبديل الأموال (Cash Exchange)</span>
+                        <span data-label="عصابة">4 - 7</span>
+                        <span data-label="شرطة">8 - 11</span>
+                    </div>
+                    <div class="robbery-row">
+                        <span data-label="السرقة">الكازينو (Casino)</span>
+                        <span data-label="عصابة">8 - 11</span>
+                        <span data-label="شرطة">14 - 16</span>
+                    </div>
+                    <div class="robbery-row">
+                        <span data-label="السرقة">البنك المركزي (Pacific)</span>
+                        <span data-label="عصابة">8 - 12</span>
+                        <span data-label="شرطة">15 - 20</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Content 6 -->
+            <div class="tab-content" id="tab-6">
+                <h3 class="tab-title">➕ قوانين إضافية وسلوكيات</h3>
+                <ul class="rules-list">
+                    <li>1. احترام الجميع ومنع الإهانة.</li>
+                    <li>2. منع نشر الروابط والدعوات.</li>
+                    <li>3. منع التدخل في شؤون الآخرين.</li>
+                    <li>4. منع النقاشات الدينية والسياسية.</li>
+                    <li>5. منع تعدد الحسابات (باند دائم).</li>
+                    <li>6. منع انتحال الشخصيات الإدارية.</li>
+                    <li>7. منع السخرية والاستهزاء.</li>
+                    <li>8. الاستفسارات عبر الدعم الفني فقط.</li>
+                    <li>9. أي تصرف يدل على التحرش يمنع بشكل عام.</li>
+                    <li>10. يمنع منعا باتا لبس شيء غير اخلاقي.</li>
+                    <li>11. يمنع التلفيت وعليها باند نهائي.</li>
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section id="community" class="cta">
+        <div class="cta-container">
+            <h2>هل أنت جاهز لبدء حياتك الجديدة؟</h2>
+            <p>انضم الآن إلى أكثر من الآلاف من اللاعبين وعش قصتك الخاصة في Empire Rp!</p>
+            <a href="https://discord.gg/SOON 7MO" target="_blank" class="btn-discord large">
+                <i class='bx bxl-discord-alt'></i> سيرفر الديسكورد
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="logo">
+                <h2>Empire<span>Rp</span></h2>
+            </div>
+            <p>جميع الحقوق محفوظة &copy; 2026 Empire Rp CFW S1</p>
+            <div class="socials">
+                <a href="#"><i class='bx bxl-instagram'></i></a>
+                <a href="#"><i class='bx bxl-tiktok'></i></a>
+                <a href="#"><i class='bx bxl-youtube'></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom JS -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Navbar Scroll Effect
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+
+            // Mobile Menu Toggle
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.getElementById('nav-links');
+            const navBtn = document.getElementById('nav-btn');
+
+            hamburger.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+                navBtn.classList.toggle('active');
+                navbar.classList.toggle('mobile-active');
+                
+                // تغيير الأيقونة
+                const icon = hamburger.querySelector('i');
+                if(navLinks.classList.contains('active')){
+                    icon.classList.remove('bx-menu');
+                    icon.classList.add('bx-x');
+                } else {
+                    icon.classList.remove('bx-x');
+                    icon.classList.add('bx-menu');
+                }
+            });
+
+            // إغلاق القائمة عند الضغط على أي رابط
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('active');
+                    navBtn.classList.remove('active');
+                    navbar.classList.remove('mobile-active');
+                    hamburger.querySelector('i').classList.remove('bx-x');
+                    hamburger.querySelector('i').classList.add('bx-menu');
+                });
+            });
+
+            // Rules Tabs Logic
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // إزالة الكلاس active من كل الأزرار والمحتوى
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    tabContents.forEach(c => c.classList.remove('active'));
+
+                    // إضافة الكلاس active للزر المضغوط والمحتوى المرتبط به
+                    btn.classList.add('active');
+                    const tabId = btn.getAttribute('data-tab');
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+
+            // Smooth Scrolling Active State Update
+            const sections = document.querySelectorAll('section');
+            const navItems = document.querySelectorAll('.nav-links a');
+
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    if (pageYOffset >= (sectionTop - sectionHeight / 3)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navItems.forEach(item => {
+                    item.classList.remove('active');
+                    if (item.getAttribute('href') === `#${current}`) {
+                        item.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
